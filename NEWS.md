@@ -1,5 +1,11 @@
 # linelist (development version)
 
+## Documentation
+
+* The examples of `make_linelist()` now show how to create and validate a
+  linelist with a tag not listed in `tags_names()`, using `allow_extra = TRUE`
+  together with `tags_types()` (@EdsonAscencio, #176).
+
 # linelist 2.0.1
 
 ## Internal changes
