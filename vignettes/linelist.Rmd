@@ -271,7 +271,11 @@ validate_linelist(x_extra,
 ```
 
 Without `allow_extra = TRUE`, `validate_linelist()` reports the extra tag as an
-error.
+error:
+
+```{r, error = TRUE}
+validate_linelist(x_extra)
+```
 
 
 ## Accessing tagged variables
