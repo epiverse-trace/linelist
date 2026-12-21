@@ -25,6 +25,10 @@
 #' # add new types e.g. to allow genetic sequences using ape's format
 #' tags_types(sequence = "DNAbin", allow_extra = TRUE)
 #'
+#' # without `allow_extra = TRUE`, a tag not listed in tags_names() is an error
+#' # note: tryCatch is only used to avoid a genuine error in the example
+#' tryCatch(tags_types(sequence = "DNAbin"), error = paste)
+#'
 tags_types <- function(..., allow_extra = FALSE) {
   defaults <- list(
     id = c("numeric", "integer", "character"),

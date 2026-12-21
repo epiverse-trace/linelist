@@ -107,6 +107,32 @@
 #'
 #'   ## The output is strictly equivalent to the previous one
 #'   identical(x, new_x)
+#'
+#'   ## Tags not listed in tags_names() need `allow_extra = TRUE`
+#'   x_extra <- make_linelist(measles_hagelloch_1861,
+#'     id = "case_ID",
+#'     date_onset = "date_of_prodrome",
+#'     family = "family_ID",
+#'     allow_extra = TRUE
+#'   )
+#'   tags(x_extra)
+#'
+#'   ## Validation also needs `allow_extra = TRUE`, and the expected class of
+#'   ## the extra tag is declared in `ref_types` with tags_types()
+#'   validate_linelist(x_extra,
+#'     allow_extra = TRUE,
+#'     ref_types = tags_types(family = "integer", allow_extra = TRUE)
+#'   )
+#'
+#'   ## the below issues an error because 'family_ID' is not a character
+#'   ## note: tryCatch is only used to avoid a genuine error in the example
+#'   tryCatch(
+#'     validate_linelist(x_extra,
+#'       allow_extra = TRUE,
+#'       ref_types = tags_types(family = "character", allow_extra = TRUE)
+#'     ),
+#'     error = paste
+#'   )
 #' }
 #'
 make_linelist <- function(x,
