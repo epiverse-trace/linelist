@@ -59,6 +59,25 @@
 #'   ## the below issues an error
 #'   ## note: tryCatch is only used to avoid a genuine error in the example
 #'   tryCatch(validate_linelist(x), error = paste)
+#'
+#'   ## a linelist with a tag not listed in tags_names()
+#'   x <- measles_hagelloch_1861 |>
+#'     make_linelist(
+#'       id = "case_ID",
+#'       date_onset = "date_of_prodrome",
+#'       family = "family_ID",
+#'       allow_extra = TRUE
+#'     )
+#'
+#'   ## validation needs `allow_extra = TRUE`, and the accepted classes of the
+#'   ## extra tag are declared in `ref_types` with tags_types()
+#'   validate_linelist(x,
+#'     allow_extra = TRUE,
+#'     ref_types = tags_types(family = "integer", allow_extra = TRUE)
+#'   )
+#'
+#'   ## without `allow_extra = TRUE`, the extra tag issues an error
+#'   tryCatch(validate_linelist(x), error = paste)
 #' }
 validate_linelist <- function(x,
                               allow_extra = FALSE,

@@ -250,6 +250,29 @@ x <- x |>
 tags(x)
 ```
 
+Tags that are not listed in `tags_names()` can also be used, by setting
+`allow_extra = TRUE`. For example, to tag the family identifier in a copy of
+`x`:
+
+```{r}
+x_extra <- x |>
+  set_tags(family = "family_ID", allow_extra = TRUE)
+tags(x_extra)
+```
+
+The same argument is then needed for validation, and the accepted classes of
+the extra tag are declared with `tags_types()`:
+
+```{r}
+validate_linelist(x_extra,
+  allow_extra = TRUE,
+  ref_types = tags_types(family = "integer", allow_extra = TRUE)
+)
+```
+
+Without `allow_extra = TRUE`, `validate_linelist()` reports the extra tag as an
+error.
+
 
 ## Accessing tagged variables
 
