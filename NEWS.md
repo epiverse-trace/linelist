@@ -1,5 +1,11 @@
 # linelist (development version)
 
+## Bug fixes
+
+* `set_tags()` now drops tags not listed in `tags_names()` when they are set to
+  `NULL`, so that `validate_linelist()` no longer reports them as extra tags
+  (@EdsonAscencio, #181).
+
 ## Documentation
 
 * The examples of `make_linelist()`, `validate_linelist()` and `tags_types()`,

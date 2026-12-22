@@ -25,7 +25,8 @@ The function returns a \code{linelist} object.
 \description{
 This function changes the \code{tags} of a \code{linelist} object, using the same
 syntax as the constructor \code{\link[=make_linelist]{make_linelist()}}. If some of the default tags are
-missing, they will be added to the final object.
+missing, they will be added to the final object. Setting a tag to \code{NULL}
+removes it.
 }
 \examples{
 

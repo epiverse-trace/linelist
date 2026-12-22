@@ -2,7 +2,8 @@
 #'
 #' This function changes the `tags` of a `linelist` object, using the same
 #' syntax as the constructor [make_linelist()]. If some of the default tags are
-#' missing, they will be added to the final object.
+#' missing, they will be added to the final object. Setting a tag to `NULL`
+#' removes it.
 #'
 #' @inheritParams make_linelist
 #'
@@ -54,6 +55,14 @@ set_tags <- function(x, ..., allow_extra = FALSE) {
   final_tags <- modify_defaults(defaults, old_tags, strict = FALSE)
   final_tags <- modify_defaults(old_tags, new_tags, strict = !allow_extra)
 
-  tag_variables(x, final_tags)
+  x <- tag_variables(x, final_tags)
+
+  # default tags are stored even when NULL, but other tags are dropped
+  stored_tags <- attr(x, "tags")
+  is_null <- vapply(stored_tags, is.null, logical(1))
+  is_default <- names(stored_tags) %in% tags_names()
+  attr(x, "tags") <- stored_tags[is_default | !is_null]
+
+  x
 
 }
